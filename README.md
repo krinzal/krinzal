@@ -18,7 +18,7 @@
 ## last worked on
 
 <!-- LAST_WORKED_ON_START -->
-[![Last worked on](https://krinzal-krinzals-projects.vercel.app/api/recent-repos)](https://github.com/krinzal?tab=repositories)
+*No recent public pushes found.*
 <!-- LAST_WORKED_ON_END -->
 
 ## currently listening
