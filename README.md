@@ -1,4 +1,4 @@
-# krinzal.
+# Hi, I am krinzal.
 
 - BSc CSIT, Tribhuvan University · Nepal
 - Learning C and Go
@@ -10,6 +10,7 @@
 </p>
 
 <hr />
+## Connect with me
 
 <p>
   <a href="https://discord.com/users/1034313558017712128"><img src="https://skillicons.dev/icons?i=discord" alt="Discord" /></a>
