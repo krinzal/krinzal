@@ -30,7 +30,7 @@ async function coverData(url) {
 
 export default async function handler(req, res) {
   res.setHeader("Content-Type", "image/svg+xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=30");
+  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
   res.setHeader("Access-Control-Allow-Origin", "*");
 
   let track = "not listening right now";
