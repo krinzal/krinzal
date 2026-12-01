@@ -24,5 +24,5 @@
 ## currently listening
 
 <!-- CURRENTLY_LISTENING_START -->
-[![Currently listening](https://krinzal-krinzals-projects.vercel.app/api/now-playing)](https://www.last.fm/user/krinzal)
+[![Currently listening](https://krinzal-krinzals-projects.vercel.app/api/now-playing?v=2)](https://www.last.fm/user/krinzal)
 <!-- CURRENTLY_LISTENING_END -->
