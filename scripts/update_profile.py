@@ -15,64 +15,11 @@ def replace(doc,name,body):
     return re.sub(re.escape(a)+r".*?"+re.escape(b),lambda _:a+"\n"+body+"\n"+b,doc,flags=re.S)
 
 def recent_repos():
-    token=os.environ["GITHUB_TOKEN"]
-    headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json"}
-    found=[]
-    seen=set()
-
-    # GitHub's public event feed records actual pushes by this account.
-    # Unlike commit search by author name, it does not depend on commit email
-    # association, so newly-created repositories are picked up as well.
-    events=[]
-    for page in range(1,4):
-        url=f"https://api.github.com/users/{USER}/events?per_page=100&page={page}"
-        try:
-            batch=json.loads(get(url,headers))
-        except Exception:
-            break
-        if not batch:
-            break
-        events.extend(batch)
-        if len(batch)<100:
-            break
-
-    for event in events:
-        if event.get("type")!="PushEvent":
-            continue
-        actor=(event.get("actor") or {}).get("login","").lower()
-        if actor!=USER.lower():
-            continue
-
-        repo=(event.get("repo") or {}).get("name","")
-        if not repo or repo.lower()==f"{USER}/{USER}" or repo.lower() in seen:
-            continue
-
-        payload=event.get("payload") or {}
-        commits=payload.get("commits") or []
-        if not commits:
-            continue
-
-        # A push event's last commit is the newest commit in that push.
-        commit=commits[-1]
-        message=(commit.get("message") or "commit").splitlines()[0]
-        date=event.get("created_at") or ""
-        if not date:
-            continue
-
-        name=repo.split("/")[-1]
-        repo_url=f"https://github.com/{repo}"
-        seen.add(repo.lower())
-        found.append((date,name,repo_url,message))
-        if len(found)==3:
-            break
-
-    if not found:
-        return "*No recent public pushes found.*"
-
-    return "\n".join(
-        f"- [{n}]({u}) <sub>{html.escape(m[:64])} · {d[:10]}</sub>"
-        for d,n,u,m in found
-    )
+    # Keep the live Vercel image in the README. The endpoint fetches current
+    # repository activity itself; this workflow must not replace it with text.
+    endpoint="https://krinzal-krinzals-projects.vercel.app/api/recent-repos"
+    target=f"https://github.com/{USER}?tab=repositories"
+    return f"[![Last worked on]({endpoint})]({target})"
 
 def now_playing():
     username=os.environ.get("LISTENBRAINZ_USER", USER).strip()
