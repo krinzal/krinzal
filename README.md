@@ -9,8 +9,6 @@
   <img src="https://skillicons.dev/icons?i=c,go,python,svelte,ts,linux,apple&perline=7" alt="C, Go, Python, Svelte, TypeScript, Linux and macOS" />
 </p>
 
-<hr />
-
 ## Connect with me
 
 <p>
