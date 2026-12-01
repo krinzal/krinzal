@@ -30,6 +30,53 @@ jobs:
           LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
           LISTENBRAINZ_USER: krinzal
         run: python scripts/update_profile.py
+      - name: Purge GitHub now-playing image cache
+        run: |
+          python - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from urllib.error import HTTPError
+          from urllib.parse import urlparse
+          from urllib.request import Request, urlopen
+
+          source_url = "https://krinzal-krinzals-projects.vercel.app/api/now-playing?v=2"
+
+          class ProfileImages(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.camo_url = None
+
+              def handle_starttag(self, tag, attrs):
+                  if tag != "img":
+                      return
+                  attrs = dict(attrs)
+                  if attrs.get("data-canonical-src") == source_url:
+                      self.camo_url = attrs.get("src")
+
+          request = Request(
+              "https://github.com/krinzal",
+              headers={"User-Agent": "krinzal-profile-cache-refresh"}
+          )
+          with urlopen(request, timeout=20) as response:
+              parser = ProfileImages()
+              parser.feed(response.read().decode("utf-8", errors="replace"))
+
+          camo_url = parser.camo_url
+          if not camo_url or urlparse(camo_url).hostname != "camo.githubusercontent.com":
+              raise SystemExit("Could not locate the now-playing image's GitHub Camo URL.")
+
+          purge = Request(camo_url, method="PURGE")
+          try:
+              with urlopen(purge, timeout=20) as response:
+                  result = json.loads(response.read().decode("utf-8"))
+          except HTTPError as error:
+              raise SystemExit(f"GitHub Camo purge failed: HTTP {error.code}") from error
+
+          if result.get("status") != "ok":
+              raise SystemExit(f"GitHub Camo purge returned an unexpected response: {result}")
+
+          print(f"GitHub Camo cache purged: {result.get('id', 'ok')}")
+          PY
       - name: Commit generated updates
         shell: bash
         run: |
