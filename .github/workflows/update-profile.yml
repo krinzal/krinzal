@@ -5,7 +5,7 @@ on:
       - ".github/workflows/update-profile.yml"
       - "scripts/update_profile.py"
   schedule:
-    - cron: "2/5 * * * *"
+    - cron: "3/5 * * * *"
   workflow_dispatch:
 
 permissions:
