@@ -18,11 +18,11 @@
 ## last worked on
 
 <!-- LAST_WORKED_ON_START -->
-*No recent public pushes found.*
+[![Last worked on](https://krinzal-krinzals-projects.vercel.app/api/recent-repos)](https://github.com/krinzal?tab=repositories)
 <!-- LAST_WORKED_ON_END -->
 
 ## currently listening
 
 <!-- CURRENTLY_LISTENING_START -->
-[![Currently listening](./assets/now-playing.svg)](https://www.last.fm/user/krinzal)
+[![Currently listening](https://krinzal-krinzals-projects.vercel.app/api/now-playing)](https://www.last.fm/user/krinzal)
 <!-- CURRENTLY_LISTENING_END -->
