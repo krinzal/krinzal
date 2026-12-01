@@ -13,15 +13,15 @@ permissions:
 
 concurrency:
   group: update-profile
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Refresh profile
@@ -31,11 +31,28 @@ jobs:
           LISTENBRAINZ_USER: krinzal
         run: python scripts/update_profile.py
       - name: Commit generated updates
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           if ! git diff --quiet; then
             git add README.md assets/now-playing.svg
             git commit -m "chore: refresh profile activity"
-            git push
+
+            # Rebase the generated commit onto the latest branch before pushing.
+            # Retry a few times if another update lands between fetch and push.
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              git rebase "origin/$GITHUB_REF_NAME"
+
+              if git push origin "HEAD:$GITHUB_REF"; then
+                exit 0
+              fi
+
+              echo "Push attempt $attempt failed; retrying against the latest branch."
+            done
+
+            echo "Could not push after 3 attempts."
+            exit 1
           fi
