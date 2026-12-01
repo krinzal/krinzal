@@ -10,6 +10,7 @@
 </p>
 
 <hr />
+
 ## Connect with me
 
 <p>
