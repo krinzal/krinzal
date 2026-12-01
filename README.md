@@ -11,7 +11,7 @@
 
 ## Connect with me
 
-  <a href="https://discord.com/users/1034313558017712128"><img src="https://lanyard.cnrad.dev/api/1034313558017712128?theme=dark&hideDiscrim=true&hideBadges=true" alt="Discord presence" /></a>
+  <a href="https://discord.com/users/1034313558017712128"><img src="https://skillicons.dev/icons?i=discord" alt="Discord" /></a>
 
 ---
 
