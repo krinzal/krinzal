@@ -33,7 +33,7 @@ jobs:
       - name: Commit generated updates
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet; then
             git add README.md assets/now-playing.svg
             git commit -m "chore: refresh profile activity"
