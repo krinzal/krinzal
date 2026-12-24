@@ -4,5 +4,5 @@
 .m{fill:#a6a6a0;font:11px monospace;letter-spacing:1.5px}.t{fill:#eeeae1;font:600 19px sans-serif}.a{fill:#b7b5af;font:14px sans-serif}</style></defs>
 <rect width="640" height="168" rx="12" fill="#191a1c" stroke="#343638"/>
 <a href="https://www.last.fm/user/krinzal"><g class="vinyl"><circle cx="84" cy="84" r="56" fill="#0d0e0f" stroke="#777873"/><circle cx="84" cy="84" r="49" fill="none" stroke="#454648"/><circle cx="84" cy="84" r="43" fill="none" stroke="#454648"/><circle cx="84" cy="84" r="36" fill="#b99b62"/><circle cx="84" cy="84" r="4" fill="#171819"/><circle cx="84" cy="84" r="3.5" fill="#eeeae1"/></g></a>
-<circle cx="154" cy="54" r="4" fill="#b99b62"/><text x="168" y="58" class="m">IDLE</text>
-<text x="154" y="91" class="t">not listening right now</text><text x="154" y="117" class="a"></text></svg>
+<circle cx="154" cy="54" r="4" fill="#b99b62"/><text x="168" y="58" class="m">LISTENBRAINZ REQUEST FAILED</text>
+<text x="154" y="91" class="t">Expecting value: line 1 column 1 (char 0)</text><text x="154" y="117" class="a">check GitHub Actions logs</text></svg>
